@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	App Sandbox is intentionally NOT enabled.
+
+	DataWatch's per-process breakdown shells out to the system `nettop`
+	binary (see ProcessUsageMonitor.swift), which opens a network-statistics
+	kernel control socket. That socket, and the ability to spawn `nettop`
+	as a subprocess at all, is unavailable to sandboxed apps. Every other
+	subsystem (getifaddrs, NWPathMonitor, SMAppService) is fully compatible
+	with App Sandbox on its own, so if the per-process feature is ever
+	dropped or reimplemented, re-enabling com.apple.security.app-sandbox
+	here is safe to revisit.
+	-->
+</dict>
+</plist>
